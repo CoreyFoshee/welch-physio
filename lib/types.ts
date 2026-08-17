@@ -9,11 +9,11 @@ export interface NavLink {
 }
 
 export interface ContactFormCopy {
-  namePlaceholder: string;
+  firstNamePlaceholder: string;
+  lastNamePlaceholder: string;
   phonePlaceholder: string;
   emailPlaceholder: string;
   messagePlaceholder: string;
-  miniContactPlaceholder: string;
   sendingLabel: string;
   honeypotLabel: string;
 }

@@ -31,7 +31,7 @@ export default async function ServicesPage() {
 
   return (
     <>
-      <AnimatedSection className="px-5 pb-4 pt-32 md:px-8 md:pt-40">
+      <AnimatedSection className="px-5 pb-4 pt-36 md:px-8 md:pt-44">
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             eyebrow={page.eyebrow}

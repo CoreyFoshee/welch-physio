@@ -24,7 +24,7 @@ export function Hero({
       };
 
   return (
-    <section className="relative overflow-hidden px-5 pb-16 pt-32 md:px-8 md:pb-24 md:pt-40">
+    <section className="relative overflow-hidden px-5 pb-16 pt-36 md:px-8 md:pb-24 md:pt-44">
       <div
         className={`mx-auto grid max-w-7xl items-center gap-14 ${
           showImage ? "lg:grid-cols-[1.05fr_0.95fr]" : "max-w-4xl justify-items-center text-center"

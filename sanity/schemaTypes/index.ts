@@ -82,11 +82,11 @@ const siteSettings = defineType({
           name: "contactForm",
           type: "object",
           fields: [
-            str("namePlaceholder"),
+            str("firstNamePlaceholder"),
+            str("lastNamePlaceholder"),
             str("phonePlaceholder"),
             str("emailPlaceholder"),
             str("messagePlaceholder"),
-            str("miniContactPlaceholder"),
             str("sendingLabel"),
             str("honeypotLabel"),
           ],

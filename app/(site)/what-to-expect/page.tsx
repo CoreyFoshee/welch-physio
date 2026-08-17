@@ -29,7 +29,7 @@ export default async function WhatToExpectPage() {
 
   return (
     <>
-      <AnimatedSection className="px-5 pb-6 pt-32 md:px-8 md:pt-40">
+      <AnimatedSection className="px-5 pb-6 pt-36 md:px-8 md:pt-44">
         <SectionHeading
           eyebrow={page.eyebrow}
           plain={page.heading}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@/components/Analytics";
 import { rootMetadataExtras } from "@/lib/metadata";
 import { DEFAULT_DESCRIPTION, SITE_NAME } from "@/lib/site";
 import { fraunces, robotoCondensed } from "./fonts";
@@ -23,7 +24,10 @@ export default function RootLayout({
       lang="en"
       className={`${fraunces.variable} ${robotoCondensed.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

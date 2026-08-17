@@ -28,6 +28,7 @@ export function ContactForm({
   const inputCls = light
     ? `${fieldCls} border-cream/30 bg-bone/10 text-bone placeholder:text-cream/70 focus:border-leaf`
     : `${fieldCls} border-olive/25 text-ink placeholder:text-ink/50 focus:border-olive`;
+  const prefix = variant === "full" ? "cf" : "cf-mini";
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -36,36 +37,34 @@ export function ContactForm({
 
     if ((data.get("company") as string)?.length) return; // honeypot
 
-    const name = (data.get("name") as string)?.trim();
-    const phone = (data.get("phone") as string)?.trim() ?? "";
-    const email = (data.get("email") as string)?.trim() ?? "";
-    const contact = (data.get("contact") as string)?.trim() ?? "";
-    const message = (data.get("message") as string)?.trim() ?? "";
-    if (!name || !(phone || email || contact)) {
-      setStatus("error");
-      return;
-    }
-    if (variant === "mini" && !message) {
+    const firstName = (data.get("firstName") as string)?.trim();
+    const lastName = (data.get("lastName") as string)?.trim();
+    const phone = (data.get("phone") as string)?.trim();
+    const email = (data.get("email") as string)?.trim();
+    const message = (data.get("message") as string)?.trim();
+    if (!firstName || !lastName || !phone || !email || !message) {
       setStatus("error");
       return;
     }
 
+    data.set("name", `${firstName} ${lastName}`);
+
     setStatus("sending");
     try {
+      const payload = Object.fromEntries(data) as Record<string, string>;
+
       // 1. Netlify Forms (static form lives in public/__forms.html)
       const netlify = fetch("/__forms.html", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(
-          Object.fromEntries(data) as Record<string, string>,
-        ).toString(),
+        body: new URLSearchParams(payload).toString(),
       }).then((r) => r.ok);
 
       // 2. Serverless email relay (Maileroo)
       const api = fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(data)),
+        body: JSON.stringify(payload),
       }).then((r) => r.ok);
 
       const results = await Promise.allSettled([netlify, api]);
@@ -94,49 +93,66 @@ export function ContactForm({
       noValidate
     >
       <input type="hidden" name="form-name" value="contact" />
+      {variant === "mini" && <input type="hidden" name="formVariant" value="mini" />}
       <p className="hidden" aria-hidden="true">
         <label>
           {formCopy.honeypotLabel} <input name="company" tabIndex={-1} autoComplete="off" />
         </label>
       </p>
 
-      {variant === "full" ? (
-        <>
-          <label className="sr-only" htmlFor="cf-name">Name</label>
-          <input id="cf-name" name="name" placeholder={formCopy.namePlaceholder} required autoComplete="name" className={inputCls} />
-          <label className="sr-only" htmlFor="cf-phone">Phone</label>
-          <input id="cf-phone" name="phone" type="tel" placeholder={formCopy.phonePlaceholder} autoComplete="tel" className={inputCls} />
-          <label className="sr-only" htmlFor="cf-email">Email</label>
-          <input id="cf-email" name="email" type="email" placeholder={formCopy.emailPlaceholder} autoComplete="email" className={inputCls} />
-          <label className="sr-only" htmlFor="cf-message">Message (optional)</label>
-          <textarea
-            id="cf-message"
-            name="message"
-            placeholder={`${formCopy.messagePlaceholder.replace(/\s*\(optional\)\s*/i, "")} (optional)`}
-            rows={4}
-            className={inputCls}
-          />
-        </>
-      ) : (
-        <>
-          <input type="hidden" name="formVariant" value="mini" />
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <label className="sr-only" htmlFor="cf-mini-name">Name</label>
-            <input id="cf-mini-name" name="name" placeholder={formCopy.namePlaceholder} required autoComplete="name" className={inputCls} />
-            <label className="sr-only" htmlFor="cf-mini-contact">Phone or email</label>
-            <input id="cf-mini-contact" name="contact" placeholder={formCopy.miniContactPlaceholder} required className={inputCls} />
-          </div>
-          <label className="sr-only" htmlFor="cf-mini-message">Message</label>
-          <textarea
-            id="cf-mini-message"
-            name="message"
-            placeholder={formCopy.messagePlaceholder.replace(/\s*\(optional\)\s*/i, "")}
-            rows={4}
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div>
+          <label className="sr-only" htmlFor={`${prefix}-first`}>First name</label>
+          <input
+            id={`${prefix}-first`}
+            name="firstName"
+            placeholder={formCopy.firstNamePlaceholder}
             required
+            autoComplete="given-name"
             className={inputCls}
           />
-        </>
-      )}
+        </div>
+        <div>
+          <label className="sr-only" htmlFor={`${prefix}-last`}>Last name</label>
+          <input
+            id={`${prefix}-last`}
+            name="lastName"
+            placeholder={formCopy.lastNamePlaceholder}
+            required
+            autoComplete="family-name"
+            className={inputCls}
+          />
+        </div>
+      </div>
+      <label className="sr-only" htmlFor={`${prefix}-phone`}>Phone</label>
+      <input
+        id={`${prefix}-phone`}
+        name="phone"
+        type="tel"
+        placeholder={formCopy.phonePlaceholder}
+        required
+        autoComplete="tel"
+        className={inputCls}
+      />
+      <label className="sr-only" htmlFor={`${prefix}-email`}>Email</label>
+      <input
+        id={`${prefix}-email`}
+        name="email"
+        type="email"
+        placeholder={formCopy.emailPlaceholder}
+        required
+        autoComplete="email"
+        className={inputCls}
+      />
+      <label className="sr-only" htmlFor={`${prefix}-message`}>Message</label>
+      <textarea
+        id={`${prefix}-message`}
+        name="message"
+        placeholder={formCopy.messagePlaceholder}
+        rows={4}
+        required
+        className={inputCls}
+      />
 
       <button
         type="submit"

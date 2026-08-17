@@ -17,22 +17,16 @@ export async function POST(request: Request) {
   // Honeypot — pretend success for bots
   if (body.company) return NextResponse.json({ ok: true });
 
-  const name = body.name?.trim();
+  const firstName = body.firstName?.trim() ?? "";
+  const lastName = body.lastName?.trim() ?? "";
+  const name = `${firstName} ${lastName}`.trim() || body.name?.trim() || "";
   const phone = body.phone?.trim() ?? "";
   const email = body.email?.trim() ?? "";
-  const contact = body.contact?.trim() ?? "";
   const message = body.message?.trim() ?? "";
 
-  if (!name || !(phone || email || contact)) {
+  if (!firstName || !lastName || !phone || !email || !message) {
     return NextResponse.json(
-      { ok: false, error: "Name and at least one contact method are required." },
-      { status: 400 },
-    );
-  }
-
-  if (body.formVariant === "mini" && !message) {
-    return NextResponse.json(
-      { ok: false, error: "Message is required." },
+      { ok: false, error: "First name, last name, phone, email, and message are required." },
       { status: 400 },
     );
   }
@@ -49,20 +43,17 @@ export async function POST(request: Request) {
 
   const text = [
     `Name: ${name}`,
-    phone && `Phone: ${phone}`,
-    email && `Email: ${email}`,
-    contact && `Phone or email: ${contact}`,
-    message && `\nMessage:\n${message}`,
-  ]
-    .filter(Boolean)
-    .join("\n");
+    `Phone: ${phone}`,
+    `Email: ${email}`,
+    `\nMessage:\n${message}`,
+  ].join("\n");
 
   try {
     const client = new MailerooClient(apiKey);
     await client.sendBasicEmail({
       from: new EmailAddress(fromEmail, fromName),
       to: TO_RECIPIENTS,
-      reply_to: email ? new EmailAddress(email, name) : undefined,
+      reply_to: new EmailAddress(email, name),
       subject: `New website message from ${name}`,
       plain: text,
       html: text.replace(/\n/g, "<br>"),

@@ -1,7 +1,7 @@
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { StickyMobileCta } from "@/components/StickyMobileCta";
-import { getSiteUrl } from "@/lib/site";
+import { CONTACT_HREF, getSiteUrl } from "@/lib/site";
 import { getSiteSettings } from "@/sanity/fetch";
 
 export default async function SiteLayout({
@@ -21,18 +21,27 @@ export default async function SiteLayout({
     areaServed: { "@type": "City", name: "Tulsa", address: { "@type": "PostalAddress", addressRegion: "OK" } },
     medicalSpecialty: "PhysicalTherapy",
     founder: { "@type": "Person", name: "Dr. Kendall Welch", honorificSuffix: "DPT" },
+    sameAs: settings.socialLinks.map((s) => s.url).filter(Boolean),
   };
+  const instagramUrl = settings.socialLinks.find((s) =>
+    s.label.toLowerCase().includes("instagram"),
+  )?.url;
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }}
       />
-      <Nav bookingUrl={settings.discoveryCallUrl} chrome={settings.chrome} />
+      <Nav
+        ctaHref={CONTACT_HREF}
+        phone={settings.phone}
+        instagramUrl={instagramUrl}
+        chrome={settings.chrome}
+      />
       <main className="flex-1">{children}</main>
       <Footer settings={settings} />
       <StickyMobileCta
-        href={settings.discoveryCallUrl}
+        href={CONTACT_HREF}
         label={settings.stickyMobileBar}
       />
     </>

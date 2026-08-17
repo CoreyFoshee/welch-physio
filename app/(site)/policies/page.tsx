@@ -19,7 +19,7 @@ export default async function PoliciesPage() {
   const [page, policies] = await Promise.all([getPoliciesPage(), getPolicies()]);
 
   return (
-    <div className="px-5 pb-24 pt-32 md:px-8 md:pt-40">
+    <div className="px-5 pb-24 pt-36 md:px-8 md:pt-44">
       <div className="mx-auto max-w-3xl">
         <AnimatedSection as="div">
           <AnimatedItem>

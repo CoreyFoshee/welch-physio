@@ -41,7 +41,7 @@ export default async function FaqPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      <AnimatedSection className="px-5 pb-8 pt-32 md:px-8 md:pt-40">
+      <AnimatedSection className="px-5 pb-8 pt-36 md:px-8 md:pt-44">
         <div className="mx-auto max-w-7xl">
           <AnimatedItem>
             <p className="eyebrow text-sage">{page.eyebrow}</p>

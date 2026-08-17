@@ -7,14 +7,23 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Logo } from "./Logo";
 import { CtaButton } from "./Button";
+import { InstagramIcon } from "./icons";
 import { EASE } from "./AnimatedSection";
 import type { SiteChrome } from "@/lib/types";
 
+function telHref(phone: string) {
+  return `tel:+1${phone.replace(/\D/g, "")}`;
+}
+
 export function Nav({
-  bookingUrl,
+  ctaHref,
+  phone,
+  instagramUrl,
   chrome,
 }: {
-  bookingUrl: string;
+  ctaHref: string;
+  phone: string;
+  instagramUrl?: string;
   chrome: SiteChrome;
 }) {
   const links = chrome.navLinks;
@@ -42,13 +51,17 @@ export function Nav({
     };
   }, [open]);
 
+  const barTone = open
+    ? "text-bone/85"
+    : "text-ink/75";
+
   const mobileMenu =
     mounted &&
     createPortal(
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-olive px-6 pb-10 pt-28 lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col justify-between bg-olive px-6 pb-10 pt-32 lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -77,9 +90,26 @@ export function Nav({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.45 }}
+              className="space-y-5"
             >
-              <CtaButton href={bookingUrl} variant="leaf" className="w-full">
-                Book a call
+              <div className="space-y-3 text-sm text-cream/85">
+                <a href={telHref(phone)} className="block font-semibold text-leaf">
+                  Call or text {phone}
+                </a>
+                {instagramUrl && (
+                  <a
+                    href={instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 font-semibold text-leaf"
+                  >
+                    <InstagramIcon />
+                    Instagram
+                  </a>
+                )}
+              </div>
+              <CtaButton href={ctaHref} variant="leaf" className="w-full">
+                {chrome.navCta}
               </CtaButton>
             </motion.div>
           </motion.div>
@@ -99,47 +129,66 @@ export function Nav({
               : "bg-transparent"
         }`}
       >
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 md:px-8">
-        <Logo
-          allWhite={open}
-          wordmark={chrome.logoWordmark}
-          tagline={chrome.logoTagline}
-        />
-        <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
-          {links.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className={`text-[13px] font-semibold uppercase tracking-[0.12em] transition-colors hover:text-sage ${
-                pathname === l.href ? "text-sage underline underline-offset-8" : "text-ink"
-              }`}
-            >
-              {l.label}
-            </Link>
-          ))}
-          <CtaButton href={bookingUrl} className="!px-5 !py-2.5">
-            {chrome.navCta}
-          </CtaButton>
-        </nav>
-        <button
-          type="button"
-          onClick={() => setOpen(!open)}
-          aria-expanded={open}
-          aria-label={open ? "Close menu" : "Open menu"}
-          className="relative z-[60] flex h-11 w-11 flex-col items-center justify-center gap-1.5 lg:hidden"
+        <div
+          className={`mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] md:px-8 ${barTone}`}
         >
-          <span
-            className={`h-0.5 w-6 rounded transition-all duration-300 ${
-              open ? "translate-y-1 rotate-45 bg-bone" : "bg-ink"
-            }`}
+          <a href={telHref(phone)} className="hover:text-sage">
+            Call or text {phone}
+          </a>
+          {instagramUrl && (
+            <a
+              href={instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-sage"
+              aria-label="Welch Physiotherapy on Instagram"
+            >
+              <InstagramIcon className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Instagram</span>
+            </a>
+          )}
+        </div>
+        <div className="mx-auto flex h-[64px] max-w-7xl items-center justify-between px-5 md:h-[72px] md:px-8">
+          <Logo
+            allWhite={open}
+            wordmark={chrome.logoWordmark}
+            tagline={chrome.logoTagline}
           />
-          <span
-            className={`h-0.5 w-6 rounded transition-all duration-300 ${
-              open ? "-translate-y-1 -rotate-45 bg-bone" : "bg-ink"
-            }`}
-          />
-        </button>
-      </div>
+          <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
+            {links.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className={`text-[13px] font-semibold uppercase tracking-[0.12em] transition-colors hover:text-sage ${
+                  pathname === l.href ? "text-sage underline underline-offset-8" : open ? "text-bone" : "text-ink"
+                }`}
+              >
+                {l.label}
+              </Link>
+            ))}
+            <CtaButton href={ctaHref} className="!px-5 !py-2.5">
+              {chrome.navCta}
+            </CtaButton>
+          </nav>
+          <button
+            type="button"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="relative z-[60] flex h-11 w-11 flex-col items-center justify-center gap-1.5 lg:hidden"
+          >
+            <span
+              className={`h-0.5 w-6 rounded transition-all duration-300 ${
+                open ? "translate-y-1 rotate-45 bg-bone" : "bg-ink"
+              }`}
+            />
+            <span
+              className={`h-0.5 w-6 rounded transition-all duration-300 ${
+                open ? "-translate-y-1 -rotate-45 bg-bone" : "bg-ink"
+              }`}
+            />
+          </button>
+        </div>
       </div>
       {mobileMenu}
     </header>

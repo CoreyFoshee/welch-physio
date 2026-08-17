@@ -51,11 +51,13 @@ export const defaultSiteSettings: SiteSettings = {
   patientPortalUrl: PT_EVERYWHERE_BOOKING,
   // Intake questionnaires are sent directly through the PT Everywhere portal
   questionnaireUrl: "#",
-  socialLinks: [],
+  socialLinks: [
+    { label: "Instagram", url: "https://www.instagram.com/welchphysiotherapy/" },
+  ],
   chrome: {
     logoWordmark: "WELCH",
     logoTagline: "Physiotherapy & Wellness",
-    navCta: "Book a call",
+    navCta: "Contact us",
     navLinks: defaultNavLinks,
     footerPagesHeading: "Pages",
     footerContactHeading: "Contact",
@@ -64,11 +66,11 @@ export const defaultSiteSettings: SiteSettings = {
     copyrightLocation: "Tulsa, OK",
     legalLinks: defaultLegalLinks,
     contactForm: {
-      namePlaceholder: "Name",
+      firstNamePlaceholder: "First name",
+      lastNamePlaceholder: "Last name",
       phonePlaceholder: "Phone",
       emailPlaceholder: "Email",
       messagePlaceholder: "What's going on?",
-      miniContactPlaceholder: "Phone or email",
       sendingLabel: "Sending…",
       honeypotLabel: "Don't fill this out:",
     },
@@ -80,7 +82,7 @@ export const defaultSiteSettings: SiteSettings = {
     subline: "Book a free 15-minute discovery call. No referral needed.",
     button: "Book a free discovery call",
   },
-  stickyMobileBar: "Book a free call",
+  stickyMobileBar: "Contact us",
 };
 
 export const defaultHomePage: HomePage = {
@@ -456,7 +458,7 @@ export const defaultFaqs: Faq[] = [
   {
     question: "Do you take insurance?",
     answer:
-      "I'm an out-of-network, cash-based practice — that's what makes one-on-one mobile visits possible. You can request a superbill after each visit to submit for out-of-network reimbursement, and HSA/FSA cards are accepted.",
+      "This is an out-of-network PT practice. We do not submit insurance claims on your behalf. This model allows you to spend each visit 1:1 with a Doctor of Physical Therapy for the full treatment time. Visits are billed at the time of service, with no surprise bills showing up in the mail. You can request a superbill after each visit to submit for out-of-network reimbursement. HSA/FSA cards are accepted.",
     order: 2,
   },
   {

@@ -42,7 +42,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
               <ul className="mt-4 space-y-2.5 text-sm text-cream/85">
                 <li>
                   <a href={`tel:+1${settings.phone.replace(/\D/g, "")}`} className="hover:text-bone">
-                    {settings.phone}
+                    Call or text {settings.phone}
                   </a>
                 </li>
                 <li>
@@ -50,6 +50,18 @@ export function Footer({ settings }: { settings: SiteSettings }) {
                     {settings.email}
                   </a>
                 </li>
+                {settings.socialLinks.map((s) => (
+                  <li key={s.url}>
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-bone"
+                    >
+                      {s.label}
+                    </a>
+                  </li>
+                ))}
                 <li>{settings.serviceArea}</li>
                 <li>{settings.hours}</li>
               </ul>

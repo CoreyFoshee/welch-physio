@@ -25,7 +25,7 @@ export default async function AboutPage() {
   return (
     <>
       {/* Portrait + story */}
-      <AnimatedSection className="px-5 pb-20 pt-32 md:px-8 md:pb-28 md:pt-40">
+      <AnimatedSection className="px-5 pb-20 pt-36 md:px-8 md:pb-28 md:pt-44">
         <div
           className={`mx-auto grid items-start gap-14 ${
             hasImage(page.image) ? "max-w-6xl lg:grid-cols-[0.85fr_1.15fr]" : "max-w-3xl"
