@@ -1,10 +1,10 @@
 import Script from "next/script";
 
-const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
+const GA_ID =
+  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || "G-BDY552TVND";
 
-/** Loads Google Analytics 4 only when NEXT_PUBLIC_GA_MEASUREMENT_ID is set. */
+/** Google Analytics 4 (gtag.js). */
 export function Analytics() {
-  if (!GA_ID) return null;
   return (
     <>
       <Script
