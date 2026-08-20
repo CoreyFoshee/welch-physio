@@ -6,6 +6,9 @@ export const DEFAULT_DESCRIPTION =
 /** Dedicated contact form on the FAQ page — used by the header Contact Us CTA. */
 export const CONTACT_HREF = "/faq#contact";
 
+/** Bundled Kendall portrait (used until Sanity has an upload). */
+export const KENDALL_PORTRAIT_SRC = "/images/kendall-welch.png";
+
 /** Canonical production URL; override with NEXT_PUBLIC_SITE_URL for previews. */
 export function getSiteUrl(): string {
   const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();

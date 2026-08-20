@@ -4,8 +4,12 @@ import { AnimatedItem, AnimatedSection } from "@/components/AnimatedSection";
 import { Check } from "@/components/icons";
 import { defaultAboutPage } from "@/lib/defaultContent";
 import { hasImage } from "@/lib/images";
+import { KENDALL_PORTRAIT_SRC } from "@/lib/site";
 import { buildPageMetadata } from "@/lib/metadata";
 import { getAboutPage } from "@/sanity/fetch";
+
+/** Bundled portrait until a Studio upload replaces it. */
+const ABOUT_PORTRAIT_SRC = KENDALL_PORTRAIT_SRC;
 
 export const revalidate = 60;
 
@@ -21,20 +25,41 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function AboutPage() {
   const page = await getAboutPage();
+  const portraitSrc = hasImage(page.image) ? undefined : ABOUT_PORTRAIT_SRC;
+  const showPortrait = hasImage(page.image, portraitSrc);
 
   return (
     <>
-      {/* Portrait + story */}
       <AnimatedSection className="px-5 pb-20 pt-36 md:px-8 md:pb-28 md:pt-44">
+        <div className="mx-auto max-w-3xl">
+          <AnimatedItem>
+            <p className="eyebrow text-sage">{page.eyebrow}</p>
+          </AnimatedItem>
+          <AnimatedItem>
+            <h1 className="display-clamp mt-4 text-ink">
+              {page.headingPlain}{" "}
+              {page.headingAccent && (
+                <em className="text-sage">{page.headingAccent}</em>
+              )}
+            </h1>
+          </AnimatedItem>
+          {page.body.map((para) => (
+            <AnimatedItem key={para.slice(0, 32)}>
+              <p className="mt-6 leading-relaxed text-ink/80">{para}</p>
+            </AnimatedItem>
+          ))}
+        </div>
+
         <div
-          className={`mx-auto grid items-start gap-14 ${
-            hasImage(page.image) ? "max-w-6xl lg:grid-cols-[0.85fr_1.15fr]" : "max-w-3xl"
+          className={`mx-auto mt-16 grid items-start gap-14 ${
+            showPortrait ? "max-w-6xl lg:grid-cols-[0.85fr_1.15fr]" : "max-w-3xl"
           }`}
         >
-          {hasImage(page.image) && (
+          {showPortrait && (
             <AnimatedItem>
               <ArchImage
                 image={page.image}
+                src={portraitSrc}
                 alt={page.imageAlt}
                 shape="full"
                 label={page.imageCaption}
@@ -46,15 +71,12 @@ export default async function AboutPage() {
           )}
           <div>
             <AnimatedItem>
-              <p className="eyebrow text-sage">{page.eyebrow}</p>
+              <h2 className="display-clamp-md text-ink">
+                {page.bioHeading || defaultAboutPage.bioHeading}
+              </h2>
             </AnimatedItem>
-            <AnimatedItem>
-              <h1 className="display-clamp mt-4 text-ink">
-                {page.headingPlain} <em className="text-sage">{page.headingAccent}</em>
-              </h1>
-            </AnimatedItem>
-            {page.body.map((para) => (
-              <AnimatedItem key={para.slice(0, 24)}>
+            {(page.bio?.length ? page.bio : defaultAboutPage.bio).map((para) => (
+              <AnimatedItem key={para.slice(0, 32)}>
                 <p className="mt-6 leading-relaxed text-ink/80">{para}</p>
               </AnimatedItem>
             ))}
@@ -62,7 +84,6 @@ export default async function AboutPage() {
         </div>
       </AnimatedSection>
 
-      {/* What I believe */}
       <AnimatedSection className="bg-mint px-5 py-20 md:px-8 md:py-24">
         <div className="mx-auto max-w-7xl">
           <AnimatedItem>
@@ -72,7 +93,7 @@ export default async function AboutPage() {
             {page.beliefs.cards.map((card) => (
               <AnimatedItem key={card.title}>
                 <div className="h-full rounded-3xl bg-white p-7 shadow-[0_2px_12px_rgba(44,52,36,0.05)] transition-all duration-300 motion-safe:hover:-translate-y-1.5 motion-safe:hover:shadow-[0_12px_28px_rgba(44,52,36,0.1)]">
-                  <h2 className="text-lg text-ink">{card.title}</h2>
+                  <h3 className="text-lg text-ink">{card.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-ink/70">{card.body}</p>
                 </div>
               </AnimatedItem>
@@ -81,7 +102,6 @@ export default async function AboutPage() {
         </div>
       </AnimatedSection>
 
-      {/* Credentials */}
       <AnimatedSection className="px-5 pb-24 md:px-8 md:py-24">
         <div className="mx-auto max-w-6xl">
           <AnimatedItem>

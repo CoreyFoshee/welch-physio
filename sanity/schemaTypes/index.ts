@@ -322,7 +322,14 @@ const aboutPage = defineType({
     str("headingAccent", "Heading (sage italic part)"),
     defineField({
       name: "body",
-      title: "Story paragraphs",
+      title: "Practice story paragraphs",
+      type: "array",
+      of: [{ type: "text", rows: 4 }],
+    }),
+    str("bioHeading", "Bio heading"),
+    defineField({
+      name: "bio",
+      title: "Kendall bio paragraphs",
       type: "array",
       of: [{ type: "text", rows: 4 }],
     }),

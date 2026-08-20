@@ -194,6 +194,8 @@ export interface AboutPage extends PageSeoFields {
   headingPlain: string;
   headingAccent: string;
   body: string[];
+  bioHeading: string;
+  bio: string[];
   image: SanityImageRef;
   imageAlt: string;
   imageCaption: string;

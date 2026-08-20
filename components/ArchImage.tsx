@@ -10,6 +10,7 @@ import type { SanityImageRef } from "@/lib/types";
 export function ArchImage({
   image,
   alt,
+  src,
   shape = "full",
   label,
   className = "",
@@ -18,6 +19,8 @@ export function ArchImage({
 }: {
   image?: SanityImageRef;
   alt: string;
+  /** Local public path used when no Sanity image is set. */
+  src?: string;
   shape?: "full" | "top";
   label?: string;
   className?: string;
@@ -28,7 +31,7 @@ export function ArchImage({
   const url =
     image?.asset && urlFor(image)
       ? urlFor(image)!.width(1200).fit("max").auto("format").url()
-      : null;
+      : src ?? null;
 
   return (
     <div

@@ -5,6 +5,6 @@ import type { SanityImageRef } from "./types";
  * While photography is pending, image slots are hidden entirely
  * (client request) instead of showing styled placeholders.
  */
-export function hasImage(image?: SanityImageRef | null): boolean {
-  return Boolean(image?.asset);
+export function hasImage(image?: SanityImageRef | null, src?: string): boolean {
+  return Boolean(image?.asset || src);
 }

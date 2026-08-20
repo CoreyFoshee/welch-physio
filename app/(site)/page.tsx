@@ -12,6 +12,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { AnimatedItem, AnimatedSection } from "@/components/AnimatedSection";
 import { ProblemIcon, Stars, Check } from "@/components/icons";
 import { hasImage } from "@/lib/images";
+import { KENDALL_PORTRAIT_SRC } from "@/lib/site";
 import {
   getHomePage,
   getServices,
@@ -77,13 +78,16 @@ export default async function HomePage() {
       <AnimatedSection className="bg-mint px-5 py-20 md:px-8 md:py-28">
         <div
           className={`mx-auto grid items-center gap-14 ${
-            hasImage(home.guide.image) ? "max-w-6xl lg:grid-cols-[0.85fr_1.15fr]" : "max-w-4xl"
+            hasImage(home.guide.image, KENDALL_PORTRAIT_SRC)
+              ? "max-w-6xl lg:grid-cols-[0.85fr_1.15fr]"
+              : "max-w-4xl"
           }`}
         >
-          {hasImage(home.guide.image) && (
+          {hasImage(home.guide.image, KENDALL_PORTRAIT_SRC) && (
             <AnimatedItem>
               <ArchImage
                 image={home.guide.image}
+                src={hasImage(home.guide.image) ? undefined : KENDALL_PORTRAIT_SRC}
                 alt={home.guide.imageAlt}
                 shape="full"
                 label={home.guide.imageCaption}
