@@ -86,6 +86,9 @@ export default async function FaqPage() {
                   >
                     {settings.phone}
                   </a>
+                  {settings.fax && (
+                    <span className="mt-1 block">Fax {settings.fax}</span>
+                  )}
                 </p>
               </div>
             </AnimatedItem>

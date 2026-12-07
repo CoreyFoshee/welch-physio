@@ -37,6 +37,7 @@ export interface SiteSettings {
   businessName: string;
   tagline: string;
   phone: string;
+  fax?: string;
   email: string;
   serviceArea: string;
   hours: string;

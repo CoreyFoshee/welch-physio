@@ -16,6 +16,7 @@ export default async function SiteLayout({
     name: `${settings.businessName} LLC`,
     description: settings.tagline,
     telephone: `+1${settings.phone.replace(/\D/g, "")}`,
+    ...(settings.fax ? { faxNumber: `+1${settings.fax.replace(/\D/g, "")}` } : {}),
     email: settings.email,
     url: getSiteUrl(),
     areaServed: { "@type": "City", name: "Tulsa", address: { "@type": "PostalAddress", addressRegion: "OK" } },

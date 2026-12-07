@@ -29,6 +29,7 @@ const siteSettings = defineType({
     str("businessName"),
     str("tagline"),
     str("phone"),
+    str("fax"),
     str("email"),
     str("serviceArea"),
     str("hours"),

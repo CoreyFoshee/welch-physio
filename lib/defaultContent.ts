@@ -42,6 +42,7 @@ export const defaultSiteSettings: SiteSettings = {
   businessName: "Welch Physiotherapy and Wellness",
   tagline: "Mobile, personalized, family oriented physical therapy · Tulsa, OK",
   phone: "(918) 340-2493",
+  fax: "(866) 343-9692",
   email: "info@welchphysio.com",
   serviceArea: "Serving the Tulsa metro",
   hours: "By appointment only",

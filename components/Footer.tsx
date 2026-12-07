@@ -45,6 +45,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
                     Call or text {settings.phone}
                   </a>
                 </li>
+                {settings.fax && <li>Fax {settings.fax}</li>}
                 <li>
                   <a href={`mailto:${settings.email}`} className="break-all hover:text-bone">
                     {settings.email}
